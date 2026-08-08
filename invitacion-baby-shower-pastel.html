@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Baby Shower Sorpresa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@300;400;500;600&family=Petit+Formal+Script&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cielo-claro: #E3F0F7;
+    --cielo-suave: #C7E0EC;
+    --celeste: #A8CFE0;
+    --celeste-medio: #7EB4CC;
+    --menta: #D4E8DC;
+    --durazno: #F5D5C0;
+    --amarillo: #FCE8B2;
+    --crema: #FDF8F0;
+    --azul-texto: #3E5A70;
+    --azul-suave: #6B8CA3;
+    --acento: #E8B87A;
+    --nube: #FFFFFF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cielo-claro);
+    color: var(--azul-texto);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ---------- Fondo con degradado, nubes y globos ---------- */
+  .cielo-fondo {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(180deg, #E3F0F7 0%, #F5E8DC 50%, #FDF8F0 100%);
+    overflow: hidden;
+  }
+  .nube-flotante {
+    position: absolute;
+    background: var(--nube);
+    border-radius: 50%;
+    opacity: 0.7;
+    filter: blur(2px);
+    animation: flotar-nube linear infinite;
+  }
+  @keyframes flotar-nube {
+    from { transform: translateX(-200px); }
+    to { transform: translateX(calc(100vw + 200px)); }
+  }
+  .globito-fondo {
+    position: absolute;
+    border-radius: 50% 50% 45% 45%;
+    animation: subir-globo linear infinite;
+    opacity: 0.85;
+  }
+  .globito-fondo::after {
+    content: '';
+    position: absolute;
+    bottom: -35px;
+    left: 50%;
+    width: 1px;
+    height: 35px;
+    background: var(--azul-suave);
+    opacity: 0.35;
+  }
+  .globito-fondo::before {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 6px;
+    clip-path: polygon(50% 100%, 0 0, 100% 0);
+  }
+  @keyframes subir-globo {
+    from { transform: translateY(110vh) translateX(0); }
+    to { transform: translateY(-200px) translateX(30px); }
+  }
+
+  .contenido { position: relative; z-index: 1; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    position: relative;
+  }
+  .globo-hero {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 3rem;
+    animation: flotar 4s ease-in-out infinite;
+  }
+  .globo-hero .g {
+    width: 60px;
+    height: 75px;
+    border-radius: 50% 50% 45% 45%;
+    position: relative;
+    box-shadow: 0 6px 18px rgba(126, 180, 204, 0.25);
+  }
+  .globo-hero .g::after {
+    content: '';
+    position: absolute;
+    bottom: -45px;
+    left: 50%;
+    width: 1px;
+    height: 45px;
+    background: var(--azul-suave);
+    opacity: 0.4;
+  }
+  .globo-hero .g::before {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 7px;
+    clip-path: polygon(50% 100%, 0 0, 100% 0);
+  }
+  .globo-hero .g1 { background: radial-gradient(circle at 30% 30%, #FFF, var(--celeste) 70%, var(--celeste-medio)); transform: translateY(8px); }
+  .globo-hero .g1::before { background: var(--celeste-medio); }
+  .globo-hero .g2 { background: radial-gradient(circle at 30% 30%, #FFF, var(--durazno) 70%, #E8B89A); width: 70px; height: 85px; }
+  .globo-hero .g2::before { background: #E8B89A; }
+  .globo-hero .g3 { background: radial-gradient(circle at 30% 30%, #FFF, var(--menta) 70%, #A8CBB4); transform: translateY(12px); }
+  .globo-hero .g3::before { background: #A8CBB4; }
+  @keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+  .badge-sorpresa {
+    display: inline-block;
+    background: var(--acento);
+    color: var(--nube);
+    padding: 0.4rem 1.2rem;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 4px 12px rgba(232, 184, 122, 0.35);
+  }
+  .hero .eyebrow {
+    font-family: 'Petit Formal Script', cursive;
+    color: var(--acento);
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(2.2rem, 8vw, 3.8rem);
+    line-height: 1.15;
+    color: var(--azul-texto);
+    margin-bottom: 1.5rem;
+    max-width: 600px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--celeste-medio);
+  }
+  .hero .subtitulo {
+    max-width: 480px;
+    font-size: 1rem;
+    color: var(--azul-suave);
+    margin-bottom: 1rem;
+  }
+  .aviso-secreto {
+    background: var(--menta);
+    border: 2px dashed #A8CBB4;
+    border-radius: 14px;
+    padding: 1rem 1.25rem;
+    max-width: 420px;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: var(--azul-texto);
+  }
+  .aviso-secreto strong { color: var(--acento); }
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--azul-suave);
+    text-transform: uppercase;
+    animation: rebote 2s ease-in-out infinite;
+  }
+  @keyframes rebote {
+    0%, 100% { transform: translateY(0); opacity: 0.5; }
+    50% { transform: translateY(6px); opacity: 1; }
+  }
+
+  /* ---------- Secciones ---------- */
+  section.bloque {
+    padding: 5rem 1.5rem;
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .eyebrow-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--acento);
+    font-family: 'Petit Formal Script', cursive;
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+  }
+  .eyebrow-line::before,
+  .eyebrow-line::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--acento);
+    opacity: 0.5;
+  }
+  section h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    color: var(--azul-texto);
+    margin-bottom: 2rem;
+  }
+
+  /* ---------- Cuenta regresiva ---------- */
+  .cuenta-regresiva {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .cr-caja {
+    background: var(--nube);
+    border: 2px solid var(--cielo-suave);
+    border-radius: 16px;
+    padding: 1rem 0.5rem;
+    box-shadow: 0 4px 12px rgba(168, 207, 224, 0.2);
+  }
+  .cr-caja:nth-child(2) { background: var(--menta); border-color: #B8D8C4; }
+  .cr-caja:nth-child(3) { background: var(--durazno); border-color: #E8C4A8; }
+  .cr-caja:nth-child(4) { background: var(--amarillo); border-color: #F0D48A; }
+  .cr-num {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    color: var(--azul-texto);
+    display: block;
+    line-height: 1;
+  }
+  .cr-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--azul-suave);
+    margin-top: 0.5rem;
+  }
+
+  /* ---------- Tarjetas de detalles ---------- */
+  .detalles {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .card {
+    background: var(--nube);
+    border: 2px solid var(--cielo-suave);
+    border-radius: 20px;
+    padding: 1.75rem 1.5rem;
+    text-align: left;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(168, 207, 224, 0.15);
+  }
+  .card:hover, .card:focus-within {
+    transform: translateY(-4px);
+    border-color: var(--celeste-medio);
+    box-shadow: 0 8px 24px rgba(168, 207, 224, 0.3);
+  }
+  .card:nth-child(2) { border-color: #C4E0D0; }
+  .card:nth-child(3) { border-color: #E8C4A8; }
+  .card .icono {
+    font-size: 1.6rem;
+    color: var(--acento);
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  .card h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    color: var(--azul-texto);
+    font-size: 1.25rem;
+    margin-bottom: 0.3rem;
+  }
+  .card p { color: var(--azul-suave); font-size: 0.95rem; }
+  .card .mas {
+    color: var(--acento);
+    font-size: 0.8rem;
+    margin-top: 0.75rem;
+    display: inline-block;
+    font-weight: 500;
+  }
+  .card .extra {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, margin-top 0.4s ease;
+    color: var(--azul-suave);
+    font-size: 0.9rem;
+  }
+  .card.abierta .extra { max-height: 200px; margin-top: 0.75rem; }
+
+  /* ---------- Formulario RSVP ---------- */
+  .rsvp-form {
+    background: var(--nube);
+    border: 2px solid var(--cielo-suave);
+    border-radius: 24px;
+    padding: 2rem 1.5rem;
+    text-align: left;
+    box-shadow: 0 6px 20px rgba(168, 207, 224, 0.2);
+  }
+  .rsvp-form label {
+    display: block;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--azul-suave);
+    margin-bottom: 0.5rem;
+    margin-top: 1rem;
+    font-weight: 500;
+  }
+  .rsvp-form input, .rsvp-form select, .rsvp-form textarea {
+    width: 100%;
+    background: var(--cielo-claro);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    color: var(--azul-texto);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .rsvp-form input:focus, .rsvp-form select:focus, .rsvp-form textarea:focus {
+    outline: none;
+    border-color: var(--celeste-medio);
+    background: var(--nube);
+  }
+  .rsvp-form textarea { resize: vertical; min-height: 80px; }
+  .btn {
+    display: inline-block;
+    width: 100%;
+    background: var(--celeste-medio);
+    color: var(--nube);
+    border: none;
+    border-radius: 12px;
+    padding: 1rem;
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    margin-top: 1.5rem;
+    transition: background 0.2s, transform 0.2s;
+    box-shadow: 0 4px 12px rgba(126, 180, 204, 0.3);
+  }
+  .btn:hover { background: var(--acento); transform: translateY(-2px); }
+
+  .mensaje-exito {
+    display: none;
+    background: var(--menta);
+    border: 2px solid #B8D8C4;
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+    text-align: center;
+    color: var(--azul-texto);
+  }
+  .mensaje-exito.mostrar { display: block; animation: aparecer 0.5s ease; }
+  @keyframes aparecer {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---------- Muro de deseos ---------- */
+  .deseos-lista {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    text-align: left;
+    max-height: 400px;
+    overflow-y: auto;
+  }
+  .deseo-item {
+    background: var(--nube);
+    border-left: 4px solid var(--celeste-medio);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    box-shadow: 0 2px 8px rgba(168, 207, 224, 0.15);
+  }
+  .deseo-item:nth-child(3n+2) { border-left-color: var(--acento); }
+  .deseo-item:nth-child(3n+3) { border-left-color: #A8CBB4; }
+  .deseo-item .autor {
+    font-family: 'Petit Formal Script', cursive;
+    color: var(--celeste-medio);
+    font-size: 1.15rem;
+    margin-bottom: 0.25rem;
+  }
+  .deseo-item .texto {
+    color: var(--azul-suave);
+    font-size: 0.95rem;
+    font-style: italic;
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    text-align: center;
+    padding: 3rem 1.5rem 2rem;
+    color: var(--azul-suave);
+    font-size: 0.85rem;
+  }
+  footer .estrella-inline {
+    color: var(--acento);
+    margin: 0 0.5rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="cielo-fondo" id="cieloFondo"></div>
+
+<div class="contenido">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="globo-hero" aria-hidden="true">
+      <div class="g g1"></div>
+      <div class="g g2"></div>
+      <div class="g g3"></div>
+    </div>
+    <div class="badge-sorpresa">¡Es sorpresa!</div>
+    <div class="eyebrow">Con mucho amor</div>
+    <h1>Un pequeño <em>tesoro</em> viene en camino</h1>
+    <p class="subtitulo">Estás invitado(a) a celebrar la llegada de un nuevo bebé en una mañana llena de cariño, sonrisas y buenos deseos.</p>
+    <div class="aviso-secreto">
+      <strong>¡Shhh!</strong> La mamá aún no sabe nada. Por favor, guarda el secreto hasta el día del evento.
+    </div>
+    <div class="scroll-hint">Desliza ↓</div>
+  </section>
+
+  <!-- CUENTA REGRESIVA -->
+  <section class="bloque">
+    <div class="eyebrow-line">Falta poco</div>
+    <h2>Cuenta regresiva</h2>
+    <div class="cuenta-regresiva" id="countdown">
+      <div class="cr-caja"><span class="cr-num" id="dias">--</span><div class="cr-label">Días</div></div>
+      <div class="cr-caja"><span class="cr-num" id="horas">--</span><div class="cr-label">Horas</div></div>
+      <div class="cr-caja"><span class="cr-num" id="minutos">--</span><div class="cr-label">Min</div></div>
+      <div class="cr-caja"><span class="cr-num" id="segundos">--</span><div class="cr-label">Seg</div></div>
+    </div>
+  </section>
+
+  <!-- DETALLES -->
+  <section class="bloque">
+    <div class="eyebrow-line">Los detalles</div>
+    <h2>Cuándo y dónde</h2>
+    <div class="detalles">
+
+      <div class="card" onclick="this.classList.toggle('abierta')">
+        <span class="icono">☀</span>
+        <h3>Fecha</h3>
+        <p>Miércoles, 12 de agosto de 2026</p>
+        <span class="mas">Toca para más ▾</span>
+        <div class="extra">Confirma tu asistencia con anticipación para poder organizar todo con calma.</div>
+      </div>
+
+      <div class="card" onclick="this.classList.toggle('abierta')">
+        <span class="icono">✿</span>
+        <h3>Hora</h3>
+        <p>8:00 AM</p>
+        <span class="mas">Toca para más ▾</span>
+        <div class="extra">Te esperamos puntual. Recuerda que es sorpresa, así que la puntualidad es clave.</div>
+      </div>
+
+      <div class="card" onclick="this.classList.toggle('abierta')">
+        <span class="icono">☁</span>
+        <h3>Lugar</h3>
+        <p>Diver — área de niños de Pizza Hut</p>
+        <span class="mas">Ver ubicación ▾</span>
+        <div class="extra">
+          Pizza Hut [sucursal]<br>
+          <a href="https://maps.google.com/?q=pizza+hut" style="color: var(--celeste-medio); font-weight: 500;" target="_blank">Abrir en Google Maps →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section class="bloque">
+    <div class="eyebrow-line">Confirma</div>
+    <h2>¿Nos acompañas?</h2>
+    <form class="rsvp-form" id="rsvpForm" onsubmit="enviarRSVP(event)">
+      <label for="nombre">Tu nombre</label>
+      <input type="text" id="nombre" required placeholder="Nombre completo">
+
+      <label for="asistencia">¿Podrás asistir?</label>
+      <select id="asistencia" required>
+        <option value="">Selecciona una opción</option>
+        <option value="si">Sí, ahí estaré ✿</option>
+        <option value="no">No podré asistir</option>
+        <option value="tal-vez">Aún no lo sé</option>
+      </select>
+
+      <label for="acompanantes">Número de acompañantes</label>
+      <input type="number" id="acompanantes" min="0" max="5" value="0">
+
+      <label for="mensaje">Deja un mensaje o deseo para el bebé (opcional)</label>
+      <textarea id="mensaje" placeholder="Un deseo, un consejo, unas palabras bonitas..."></textarea>
+
+      <button type="submit" class="btn">Enviar confirmación ✿</button>
+
+      <div class="mensaje-exito" id="mensajeExito">
+        <strong>¡Gracias por confirmar!</strong><br>
+        Tu mensaje ha sido añadido al muro de deseos ↓
+      </div>
+    </form>
+  </section>
+
+  <!-- MURO DE DESEOS -->
+  <section class="bloque">
+    <div class="eyebrow-line">De corazón</div>
+    <h2>Muro de deseos</h2>
+    <p style="color: var(--azul-suave); margin-bottom: 1rem;">Los mensajes que dejen los invitados aparecerán aquí:</p>
+    <div class="deseos-lista" id="deseosLista">
+      <div class="deseo-item">
+        <div class="autor">— Un amigo</div>
+        <div class="texto">"Que tu vida esté llena de luz, amor y aventuras infinitas."</div>
+      </div>
+      <div class="deseo-item">
+        <div class="autor">— Una amiga</div>
+        <div class="texto">"Bienvenido, pequeño. Ya te esperamos con muchas ganas."</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="estrella-inline">✿</span>
+    Con mucho cariño
+    <span class="estrella-inline">✿</span>
+    <br><br>
+    Para dudas: [tu WhatsApp o correo]
+  </footer>
+
+</div>
+
+<script>
+  // ---------- Nubes flotantes ----------
+  const cielo = document.getElementById('cieloFondo');
+  const coloresGlobos = [
+    { fill: 'radial-gradient(circle at 30% 30%, #FFF, #A8CFE0 70%, #7EB4CC)', tie: '#7EB4CC' },
+    { fill: 'radial-gradient(circle at 30% 30%, #FFF, #F5D5C0 70%, #E8B89A)', tie: '#E8B89A' },
+    { fill: 'radial-gradient(circle at 30% 30%, #FFF, #D4E8DC 70%, #A8CBB4)', tie: '#A8CBB4' },
+    { fill: 'radial-gradient(circle at 30% 30%, #FFF, #FCE8B2 70%, #F0D48A)', tie: '#F0D48A' },
+    { fill: 'radial-gradient(circle at 30% 30%, #FFF, #E8B87A 70%, #C99860)', tie: '#C99860' }
+  ];
+
+  function crearNube() {
+    const nube = document.createElement('div');
+    nube.className = 'nube-flotante';
+    const tam = Math.random() * 90 + 70;
+    nube.style.width = tam + 'px';
+    nube.style.height = (tam * 0.5) + 'px';
+    nube.style.top = Math.random() * 85 + '%';
+    nube.style.animationDuration = (Math.random() * 40 + 40) + 's';
+    nube.style.opacity = Math.random() * 0.4 + 0.4;
+    cielo.appendChild(nube);
+    setTimeout(() => nube.remove(), 90000);
+  }
+
+  function crearGlobito() {
+    const g = document.createElement('div');
+    g.className = 'globito-fondo';
+    const tam = Math.random() * 25 + 25;
+    g.style.width = tam + 'px';
+    g.style.height = (tam * 1.25) + 'px';
+    g.style.left = Math.random() * 95 + '%';
+    g.style.animationDuration = (Math.random() * 25 + 30) + 's';
+    const color = coloresGlobos[Math.floor(Math.random() * coloresGlobos.length)];
+    g.style.background = color.fill;
+    g.style.setProperty('--tie', color.tie);
+    const style = document.createElement('style');
+    const id = 'g-' + Math.random().toString(36).slice(2, 8);
+    g.classList.add(id);
+    style.textContent = `.${id}::before { background: ${color.tie}; }`;
+    document.head.appendChild(style);
+    cielo.appendChild(g);
+    setTimeout(() => { g.remove(); style.remove(); }, 60000);
+  }
+
+  // Nubes iniciales (más cantidad)
+  for (let i = 0; i < 12; i++) setTimeout(crearNube, i * 1500);
+  setInterval(crearNube, 4500);
+
+  // Globos iniciales
+  for (let i = 0; i < 6; i++) setTimeout(crearGlobito, i * 2500);
+  setInterval(crearGlobito, 5000);
+
+  // ---------- Cuenta regresiva ----------
+  // 👇 CAMBIA ESTA FECHA por la real del baby shower (formato: AAAA-MM-DD)
+  const fechaEvento = new Date('2026-08-12T08:00:00').getTime();
+
+  function actualizarCountdown() {
+    const ahora = new Date().getTime();
+    const dif = fechaEvento - ahora;
+    if (dif < 0) {
+      document.getElementById('countdown').innerHTML = '<div style="grid-column: 1/-1; font-family: Fraunces, serif; font-size: 1.5rem; color: var(--acento);">¡El día ha llegado! ✿</div>';
+      return;
+    }
+    const d = Math.floor(dif / (1000 * 60 * 60 * 24));
+    const h = Math.floor((dif % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const m = Math.floor((dif % (1000 * 60 * 60)) / (1000 * 60));
+    const s = Math.floor((dif % (1000 * 60)) / 1000);
+    document.getElementById('dias').textContent = String(d).padStart(2, '0');
+    document.getElementById('horas').textContent = String(h).padStart(2, '0');
+    document.getElementById('minutos').textContent = String(m).padStart(2, '0');
+    document.getElementById('segundos').textContent = String(s).padStart(2, '0');
+  }
+  actualizarCountdown();
+  setInterval(actualizarCountdown, 1000);
+
+  // ---------- RSVP ----------
+  function enviarRSVP(e) {
+    e.preventDefault();
+    const nombre = document.getElementById('nombre').value;
+    const asistencia = document.getElementById('asistencia').value;
+    const mensaje = document.getElementById('mensaje').value;
+
+    document.getElementById('mensajeExito').classList.add('mostrar');
+
+    if (mensaje.trim()) {
+      const lista = document.getElementById('deseosLista');
+      const nuevo = document.createElement('div');
+      nuevo.className = 'deseo-item';
+      nuevo.innerHTML = `<div class="autor">— ${nombre}</div><div class="texto">"${mensaje}"</div>`;
+      lista.prepend(nuevo);
+    }
+
+    // 👇 Conecta con WhatsApp (cambia el número)
+    const numeroWhats = '50370000000';
+    const texto = `¡Hola! Confirmo asistencia al baby shower sorpresa.%0A%0ANombre: ${nombre}%0AAsistencia: ${asistencia}%0AMensaje: ${mensaje}`;
+    setTimeout(() => {
+      if (confirm('¿Quieres enviar tu confirmación por WhatsApp?')) {
+        window.open(`https://wa.me/${numeroWhats}?text=${texto}`, '_blank');
+      }
+    }, 800);
+
+    document.getElementById('rsvpForm').reset();
+  }
+</script>
+
+</body>
+</html>
